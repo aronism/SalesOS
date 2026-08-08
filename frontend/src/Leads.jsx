@@ -2,6 +2,8 @@ import { useState } from 'react'
 
 function Leads() {
   const [searchTerm, setSearchTerm] = useState('')
+  const [statusFilter, setStatusFilter] = useState('All Statuses')
+  const [priorityFilter, setPriorityFilter] = useState('All Priorities')
 
   const leads = [
     {
@@ -33,16 +35,24 @@ function Leads() {
   const filteredLeads = leads.filter((lead) => {
     const search = searchTerm.toLowerCase().trim()
 
-    return (
+    const matchesSearch =
       lead.name.toLowerCase().includes(search) ||
       lead.company.toLowerCase().includes(search) ||
       lead.phone.toLowerCase().includes(search)
-    )
+
+    const matchesStatus =
+      statusFilter === 'All Statuses' ||
+      lead.status === statusFilter
+
+    const matchesPriority =
+      priorityFilter === 'All Priorities' ||
+      lead.priority === priorityFilter
+
+    return matchesSearch && matchesStatus && matchesPriority
   })
 
   return (
     <div className="leads-page">
-
       <div className="page-header">
         <div>
           <p className="eyebrow">SALES PIPELINE</p>
@@ -58,22 +68,36 @@ function Leads() {
       </div>
 
       <div className="lead-toolbar">
-
         <input
           type="text"
           placeholder="Search leads..."
           className="search-input"
           value={searchTerm}
-          onChange={(event) => {
-            setSearchTerm(event.target.value)
-            console.log('SEARCH TERM:', event.target.value)
-          }}
+          onChange={(event) => setSearchTerm(event.target.value)}
         />
 
+        <select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+        >
+          <option>All Statuses</option>
+          <option>New</option>
+          <option>Contacted</option>
+          <option>Qualified</option>
+        </select>
+
+        <select
+          value={priorityFilter}
+          onChange={(event) => setPriorityFilter(event.target.value)}
+        >
+          <option>All Priorities</option>
+          <option>Hot</option>
+          <option>Warm</option>
+          <option>Cold</option>
+        </select>
       </div>
 
       <div className="leads-table">
-
         <div className="table-header">
           <span>Lead</span>
           <span>Phone</span>
@@ -84,9 +108,7 @@ function Leads() {
 
         {filteredLeads.map((lead) => (
           <div className="lead-row" key={lead.name}>
-
             <div className="lead-name">
-
               <div className="lead-avatar">
                 {lead.name.charAt(0)}
               </div>
@@ -95,7 +117,6 @@ function Leads() {
                 <strong>{lead.name}</strong>
                 <small>{lead.company}</small>
               </div>
-
             </div>
 
             <span>{lead.phone}</span>
@@ -104,14 +125,11 @@ function Leads() {
               {lead.status}
             </span>
 
-            <span
-              className={`priority-badge ${lead.priority.toLowerCase()}`}
-            >
+            <span className={`priority-badge ${lead.priority.toLowerCase()}`}>
               {lead.priority}
             </span>
 
             <span>{lead.source}</span>
-
           </div>
         ))}
 
@@ -119,12 +137,10 @@ function Leads() {
           <div className="empty-state">
             <div className="empty-icon">🔎</div>
             <h4>No leads found</h4>
-            <p>Try another search.</p>
+            <p>Try changing your search or filters.</p>
           </div>
         )}
-
       </div>
-
     </div>
   )
 }
