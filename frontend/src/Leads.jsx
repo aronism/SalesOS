@@ -4,6 +4,7 @@ function Leads() {
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('All Statuses')
   const [priorityFilter, setPriorityFilter] = useState('All Priorities')
+  const [selectedLead, setSelectedLead] = useState(null)
 
   const leads = [
     {
@@ -50,6 +51,63 @@ function Leads() {
 
     return matchesSearch && matchesStatus && matchesPriority
   })
+
+  if (selectedLead) {
+    return (
+      <div className="leads-page">
+        <div className="page-header">
+          <div>
+            <p className="eyebrow">LEAD PROFILE</p>
+            <h2>{selectedLead.name}</h2>
+            <p className="subtitle">{selectedLead.company}</p>
+          </div>
+
+          <button
+            className="primary-button"
+            onClick={() => setSelectedLead(null)}
+          >
+            ← Back to Leads
+          </button>
+        </div>
+
+        <div className="lead-profile-card">
+          <h3>Contact Information</h3>
+
+          <div className="profile-grid">
+            <div>
+              <small>Name</small>
+              <strong>{selectedLead.name}</strong>
+            </div>
+
+            <div>
+              <small>Company</small>
+              <strong>{selectedLead.company}</strong>
+            </div>
+
+            <div>
+              <small>Phone</small>
+              <strong>{selectedLead.phone}</strong>
+            </div>
+
+            <div>
+              <small>Status</small>
+              <strong>{selectedLead.status}</strong>
+            </div>
+
+            <div>
+              <small>Priority</small>
+              <strong>{selectedLead.priority}</strong>
+            </div>
+
+            <div>
+              <small>Source</small>
+              <strong>{selectedLead.source}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="leads-page">
@@ -107,7 +165,12 @@ function Leads() {
         </div>
 
         {filteredLeads.map((lead) => (
-          <div className="lead-row" key={lead.name}>
+          <div
+            className="lead-row"
+            key={lead.name}
+            onClick={() => setSelectedLead(lead)}
+            style={{ cursor: 'pointer' }}
+          >
             <div className="lead-name">
               <div className="lead-avatar">
                 {lead.name.charAt(0)}
@@ -125,7 +188,9 @@ function Leads() {
               {lead.status}
             </span>
 
-            <span className={`priority-badge ${lead.priority.toLowerCase()}`}>
+            <span
+              className={`priority-badge ${lead.priority.toLowerCase()}`}
+            >
               {lead.priority}
             </span>
 

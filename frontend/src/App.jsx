@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './App.css'
-import Leads from './Leads'
+import Leads from './Leads.jsx'
 
 function App() {
   const [activePage, setActivePage] = useState('dashboard')
