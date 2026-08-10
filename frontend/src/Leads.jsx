@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 function Leads() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -16,33 +16,55 @@ function Leads() {
     source: '',
   })
 
-  const [leads, setLeads] = useState([
-    {
-      name: 'John Smith',
-      company: 'ABC Property',
-      phone: '+61 400 123 456',
-      status: 'New',
-      priority: 'Hot',
-      source: 'Website',
-    },
-    {
-      name: 'Sarah Williams',
-      company: 'Williams Investments',
-      phone: '+61 410 555 321',
-      status: 'Contacted',
-      priority: 'Warm',
-      source: 'Referral',
-    },
-    {
-      name: 'Michael Brown',
-      company: 'Brown Property Group',
-      phone: '+61 420 777 888',
-      status: 'Qualified',
-      priority: 'Hot',
-      source: 'Facebook',
-    },
-  ])
+  // Load leads from Local Storage when the page loads
+  const [leads, setLeads] = useState(() => {
+    const savedLeads = localStorage.getItem('salesos_leads')
 
+    if (savedLeads) {
+      try {
+        return JSON.parse(savedLeads)
+      } catch (error) {
+        console.error('Could not load saved leads:', error)
+      }
+    }
+
+    return [
+      {
+        name: 'John Smith',
+        company: 'ABC Property',
+        phone: '+61 400 123 456',
+        status: 'New',
+        priority: 'Hot',
+        source: 'Website',
+      },
+      {
+        name: 'Sarah Williams',
+        company: 'Williams Investments',
+        phone: '+61 410 555 321',
+        status: 'Contacted',
+        priority: 'Warm',
+        source: 'Referral',
+      },
+      {
+        name: 'Michael Brown',
+        company: 'Brown Property Group',
+        phone: '+61 420 777 888',
+        status: 'Qualified',
+        priority: 'Hot',
+        source: 'Facebook',
+      },
+    ]
+  })
+
+  // Save leads whenever the leads list changes
+  useEffect(() => {
+    localStorage.setItem(
+      'salesos_leads',
+      JSON.stringify(leads)
+    )
+  }, [leads])
+
+  // Filter leads
   const filteredLeads = leads.filter((lead) => {
     const search = searchTerm.toLowerCase().trim()
 
@@ -59,9 +81,14 @@ function Leads() {
       priorityFilter === 'All Priorities' ||
       lead.priority === priorityFilter
 
-    return matchesSearch && matchesStatus && matchesPriority
+    return (
+      matchesSearch &&
+      matchesStatus &&
+      matchesPriority
+    )
   })
 
+  // Save a new lead
   const handleSaveLead = () => {
     if (!newLead.name.trim()) {
       alert('Please enter the lead name.')
@@ -76,7 +103,10 @@ function Leads() {
       source: newLead.source.trim(),
     }
 
-    setLeads((currentLeads) => [...currentLeads, leadToAdd])
+    setLeads((currentLeads) => [
+      ...currentLeads,
+      leadToAdd,
+    ])
 
     setNewLead({
       name: '',
@@ -90,6 +120,7 @@ function Leads() {
     setShowAddLead(false)
   }
 
+  // ADD LEAD SCREEN
   if (showAddLead) {
     return (
       <div className="leads-page">
@@ -116,6 +147,7 @@ function Leads() {
           <div className="profile-grid">
             <div>
               <small>Name</small>
+
               <input
                 type="text"
                 placeholder="John Smith"
@@ -131,6 +163,7 @@ function Leads() {
 
             <div>
               <small>Company</small>
+
               <input
                 type="text"
                 placeholder="ABC Property"
@@ -146,6 +179,7 @@ function Leads() {
 
             <div>
               <small>Phone</small>
+
               <input
                 type="text"
                 placeholder="+61 400 123 456"
@@ -161,6 +195,7 @@ function Leads() {
 
             <div>
               <small>Status</small>
+
               <select
                 value={newLead.status}
                 onChange={(event) =>
@@ -178,6 +213,7 @@ function Leads() {
 
             <div>
               <small>Priority</small>
+
               <select
                 value={newLead.priority}
                 onChange={(event) =>
@@ -195,6 +231,7 @@ function Leads() {
 
             <div>
               <small>Source</small>
+
               <input
                 type="text"
                 placeholder="Website"
@@ -220,14 +257,19 @@ function Leads() {
     )
   }
 
+  // LEAD PROFILE SCREEN
   if (selectedLead) {
     return (
       <div className="leads-page">
         <div className="page-header">
           <div>
             <p className="eyebrow">LEAD PROFILE</p>
+
             <h2>{selectedLead.name}</h2>
-            <p className="subtitle">{selectedLead.company}</p>
+
+            <p className="subtitle">
+              {selectedLead.company}
+            </p>
           </div>
 
           <button
@@ -277,12 +319,15 @@ function Leads() {
     )
   }
 
+  // MAIN LEADS SCREEN
   return (
     <div className="leads-page">
       <div className="page-header">
         <div>
           <p className="eyebrow">SALES PIPELINE</p>
+
           <h2>Leads</h2>
+
           <p className="subtitle">
             Manage prospects, follow-ups, and opportunities.
           </p>
@@ -302,12 +347,16 @@ function Leads() {
           placeholder="Search leads..."
           className="search-input"
           value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
+          onChange={(event) =>
+            setSearchTerm(event.target.value)
+          }
         />
 
         <select
           value={statusFilter}
-          onChange={(event) => setStatusFilter(event.target.value)}
+          onChange={(event) =>
+            setStatusFilter(event.target.value)
+          }
         >
           <option>All Statuses</option>
           <option>New</option>
@@ -317,7 +366,9 @@ function Leads() {
 
         <select
           value={priorityFilter}
-          onChange={(event) => setPriorityFilter(event.target.value)}
+          onChange={(event) =>
+            setPriorityFilter(event.target.value)
+          }
         >
           <option>All Priorities</option>
           <option>Hot</option>
@@ -349,6 +400,7 @@ function Leads() {
 
               <div>
                 <strong>{lead.name}</strong>
+
                 <small>{lead.company}</small>
               </div>
             </div>
@@ -372,8 +424,12 @@ function Leads() {
         {filteredLeads.length === 0 && (
           <div className="empty-state">
             <div className="empty-icon">🔎</div>
+
             <h4>No leads found</h4>
-            <p>Try changing your search or filters.</p>
+
+            <p>
+              Try changing your search or filters.
+            </p>
           </div>
         )}
       </div>
