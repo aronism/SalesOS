@@ -257,67 +257,87 @@ function Leads() {
     )
   }
 
+  // LEAD PROFILE SCR
   // LEAD PROFILE SCREEN
-  if (selectedLead) {
-    return (
-      <div className="leads-page">
-        <div className="page-header">
-          <div>
-            <p className="eyebrow">LEAD PROFILE</p>
+if (selectedLead) {
+  return (
+    <div className="leads-page">
+      <div className="page-header">
+        <div>
+          <p className="eyebrow">LEAD PROFILE</p>
 
-            <h2>{selectedLead.name}</h2>
+          <h2>{selectedLead.name}</h2>
 
-            <p className="subtitle">
-              {selectedLead.company}
-            </p>
-          </div>
-
-          <button
-            className="primary-button"
-            onClick={() => setSelectedLead(null)}
-          >
-            ← Back to Leads
-          </button>
+          <p className="subtitle">
+            {selectedLead.company}
+          </p>
         </div>
 
-        <div className="lead-profile-card">
-          <h3>Contact Information</h3>
-
-          <div className="profile-grid">
-            <div>
-              <small>Name</small>
-              <strong>{selectedLead.name}</strong>
-            </div>
-
-            <div>
-              <small>Company</small>
-              <strong>{selectedLead.company}</strong>
-            </div>
-
-            <div>
-              <small>Phone</small>
-              <strong>{selectedLead.phone}</strong>
-            </div>
-
-            <div>
-              <small>Status</small>
-              <strong>{selectedLead.status}</strong>
-            </div>
-
-            <div>
-              <small>Priority</small>
-              <strong>{selectedLead.priority}</strong>
-            </div>
-
-            <div>
-              <small>Source</small>
-              <strong>{selectedLead.source}</strong>
-            </div>
-          </div>
-        </div>
+        <button
+          className="primary-button"
+          onClick={() => setSelectedLead(null)}
+        >
+          ← Back to Leads
+        </button>
       </div>
-    )
-  }
+
+      <div className="lead-profile-card">
+        <h3>Contact Information</h3>
+
+        <div className="profile-grid">
+          <div>
+            <small>Name</small>
+            <strong>{selectedLead.name}</strong>
+          </div>
+
+          <div>
+            <small>Company</small>
+            <strong>{selectedLead.company}</strong>
+          </div>
+
+          <div>
+            <small>Phone</small>
+            <strong>{selectedLead.phone}</strong>
+          </div>
+
+          <div>
+            <small>Status</small>
+            <strong>{selectedLead.status}</strong>
+          </div>
+
+          <div>
+            <small>Priority</small>
+            <strong>{selectedLead.priority}</strong>
+          </div>
+
+          <div>
+            <small>Source</small>
+            <strong>{selectedLead.source}</strong>
+          </div>
+        </div>
+
+        <button
+          className="primary-button"
+          onClick={() => {
+            setNewLead({
+              name: selectedLead.name,
+              company: selectedLead.company,
+              phone: selectedLead.phone,
+              status: selectedLead.status,
+              priority: selectedLead.priority,
+              source: selectedLead.source,
+            })
+
+            setSelectedLead(null)
+            setShowAddLead(true)
+          }}
+        >
+          ✏️ Edit Lead
+        </button>
+      </div>
+    </div>
+  )
+}
 
   // MAIN LEADS SCREEN
   return (
